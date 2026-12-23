@@ -8,9 +8,9 @@ Choose [Tunnel for ChatGPT](../ChatGPT/README.md) or [Paired for Gemini](../Gemi
 
 ## Start from a Windows download
 
-Use Windows 10 or 11 x64 and a local NTFS folder. The [Tunnel](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Tunnel-Windows-x64.exe) and [Paired](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Paired-Windows-x64.exe) packages include Python. For a development environment, skip to [Run from source](#run-from-source).
+Use Windows 10 or 11 x64 and a local NTFS folder. The [Tunnel](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Tunnel-Windows-x64.exe) and [Paired](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Paired-Windows-x64.exe) packages include Python. For a development environment, skip to [Run from source](#run-from-source).
 
-1. Download one EXE and [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/SHA256SUMS.txt) from the [release page](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0). In PowerShell, open the download folder and compare the full hash to the line for that filename.
+1. Download one EXE and [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/SHA256SUMS.txt) from the [release page](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1). In PowerShell, open the download folder and compare the full hash to the line for that filename.
 
    ```powershell
    Get-FileHash -Algorithm SHA256 -Path '.\LocalFolderBridge-*-Windows-x64.exe' | Format-List Path, Hash

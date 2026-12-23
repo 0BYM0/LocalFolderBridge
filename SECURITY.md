@@ -8,7 +8,7 @@ Use **Security → Report a vulnerability** on the project's GitHub repository i
 
 Include the affected adapter, component version, Windows and Python versions, expected access boundary and the observed behavior. Use only fictional data. Never include a token, tunnel ID, active endpoint, pairing code, OAuth payload, profile folder, real path or private document. Do not post security reports in Issues or pull requests.
 
-Report issues against the latest source or [Windows release](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0). Include the adapter name and package version. Distribute only builds you have inspected. Published downloads are unsigned. Use a user-owned directory and keep the launcher, its libraries and the external client out of shared folders. Review [known dependency advisories](docs/review.md) before connecting.
+Report issues against the latest source or [Windows release](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1). Include the adapter name and package version. Distribute only builds you have inspected. Published downloads are unsigned. Use a user-owned directory and keep the launcher, its libraries and the external client out of shared folders. Review [known dependency advisories](docs/review.md) before connecting.
 
 ## Intended operating boundary
 

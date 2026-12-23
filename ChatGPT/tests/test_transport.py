@@ -1,5 +1,6 @@
 """No Platform calls. All transports are loopback and use disposable mock values."""
 
+import asyncio
 import concurrent.futures
 import contextlib
 import json
@@ -7,10 +8,11 @@ import re
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from types import SimpleNamespace
 
 import pytest
 import tunnel
-from endpoint import LocalServer
+from endpoint import LocalServer, PrivateApp
 from permissions import Permissions
 from selfcheck import TOOLS, rpc, run_check
 
@@ -21,16 +23,64 @@ def test_private_profile(files, monkeypatch):
     monkeypatch.setenv("CONTROL_PLANE_BASE_URL", "https://other.invalid")
     monkeypatch.setenv("MCP_COMMAND", "should-never-be-used")
     monkeypatch.setenv("ADMIN_UI_ENABLED", "true")
+    for name in ("TRACING_ENABLED", "TRACING_FILE", "OTEL_EXPORTER_OTLP_ENDPOINT", "OTEL_SDK_DISABLED"):
+        monkeypatch.setenv(name, marker)
     env = tunnel.child_env("offline", "private-local")
+    assert not any(k.upper().startswith(("TRACING_", "OTEL_")) for k in env)
     assert env["CONTROL_PLANE_API_KEY"] == "offline" and env["FOLDERBRIDGE_HEADER"] == "private-local"
     assert not {"OPENAI_API_KEY", "CONTROL_PLANE_BASE_URL", "MCP_COMMAND", "ADMIN_UI_ENABLED"} & set(env)
     tunnel.profile(files, "http://127.0.0.1:23456/mcp", tunnel.DEMO_ID)
     config = (files / "bridge.yaml").read_text(encoding="utf-8")
     assert marker not in config and "private-local" not in config
     assert "env:CONTROL_PLANE_API_KEY" in config and "https://api.openai.com" in config
-    assert "env:FOLDERBRIDGE_HEADER" in config and "enabled: false" in config
+    assert "env:FOLDERBRIDGE_HEADER" in config
+    assert "admin_ui:\n  enabled: false\n" in config
+    assert "tracing:\n  enabled: false\n" in config
     with pytest.raises(tunnel.TunnelError):
         tunnel.profile(files, "http://other.invalid/mcp", tunnel.DEMO_ID)
+
+
+@pytest.mark.parametrize("method", ["POST", "GET"])
+def test_private_headers_stop_at_the_gateway(method):
+    forwarded, replies, reads = [], [], []
+    body = b'{"jsonrpc":"2.0","id":1,"method":"ping"}'
+
+    async def app(scope, receive, send):
+        forwarded.append(scope["headers"])
+        if method == "POST":
+            assert (await receive())["body"] == body
+
+    async def receive():
+        reads.append(1)
+        return {"type": "http.request", "body": body}
+
+    async def send(message):
+        if "status" in message:
+            replies.append(message["status"])
+
+    server = SimpleNamespace(streamable_http_app=lambda **options: app)
+    guard = PrivateApp(server, "temporary", 12345, lambda *args: None)
+    protocol = [
+        (b"host", b"127.0.0.1:12345"), (b"content-type", b"application/json"),
+        (b"accept", b"application/json"), (b"content-length", str(len(body)).encode()),
+        (b"mcp-protocol-version", b"2025-06-18"), (b"mcp-session-id", b"mock"),
+        (b"last-event-id", b"1"), (b"mcp-method", b"ping"),
+    ]
+    private = [(key, b"not-for-mcp") for key in (
+        b"authorization", b"proxy-authorization", b"cookie", b"baggage", b"traceparent", b"tracestate",
+    )]
+    scope = dict(type="http", method=method, path="/mcp", query_string=b"")
+    key = (b"x-folderbridge-key", b"temporary")
+    refused = ([], [(key[0], b"wrong")], [key, key], [key, (b"X-FolderBridge-Key", b"other")],
+               [key, (b"Origin", b"https://example.invalid")], [key, (b"Host", b"other.invalid")])
+    for auth in refused:
+        asyncio.run(guard(dict(scope, headers=protocol + private + auth), receive, send))
+    assert replies == [404] * len(refused) and not forwarded and not reads
+    headers = protocol + private + [key]
+    asyncio.run(guard(dict(scope, headers=headers), receive, send))
+    assert forwarded == [protocol]
+    assert headers == protocol + private + [key]
+    assert len(reads) == int(method == "POST")
 
 
 def test_dpapi_and_admin_key_denial(files):

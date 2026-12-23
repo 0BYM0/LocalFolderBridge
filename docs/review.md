@@ -1,8 +1,8 @@
-# Windows v0.1.0 release checks
+# Windows v0.1.1 release checks
 
 [Home](../README.md) · [简体中文](review.zh-CN.md) · [Security policy](../SECURITY.md) · [Data flow](../PRIVACY.md)
 
-Checked on Windows x64 on 2026-12-23 with fictional documents and local endpoints. Package v0.1.0 contains Tunnel 1.5.0 or Paired 1.17.0.
+Checked on Windows x64 on 2026-12-23 with fictional documents and local endpoints. Package v0.1.1 contains Tunnel 1.5.1 or Paired 1.17.0.
 
 ## What ships
 
@@ -22,21 +22,30 @@ Checked on Windows x64 on 2026-12-23 with fictional documents and local endpoint
 | Browser helper | [Manifest](../Gemini/chrome/manifest.json), [protocol tests](../Gemini/tests/chat_protocol.test.cjs) | The optional extension reads a web page and may send additional messages when enabled. Browser or layout changes can invalidate assumptions. |
 | Local retention | [Tunnel connection events](../ChatGPT/connection_history.py), [Paired storage](../Gemini/vault.py) | Same-user software, clipboard history, crashes and provider retention are outside this project's control. |
 
+## What changed since v0.1.0
+
+Tunnel now discards the local access key, cookies and tracing headers after checking the request. Only HTTP and MCP fields needed by the SDK are forwarded. The [tunnel profile](../ChatGPT/tunnel.py) explicitly disables tracing. Previously it relied on the client's default. No credential disclosure or unauthorized file read was observed.
+
+Paired uses the same application binary as v0.1.0. Its tests now check that an anonymous request stops before body parsing and that revocation during a read prevents dispatch. The download includes updated instructions.
+
 ## Dependency review
 
-- Both downloads use [pypdf 7.4.2](https://pypdf.readthedocs.io/en/stable/meta/CHANGELOG.html). [The Pillow 13.0.0 advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) concerns ImageMath. The application does not use it. The Windows builds exclude `PIL.ImageMath` and `PIL._imagingmath`. The full wheel installed for source builds still contains them.
-- We compared the [vendor report](https://github.com/openai/tunnel-client/releases/download/v0.0.23/tunnel-client-v0.0.23-vulnerability-report.json) for [tunnel-client v0.0.23](https://github.com/openai/tunnel-client/releases/tag/v0.0.23) against module names and versions in the selected executable. High-severity entries did not match the selected binary. [OpenTelemetry](https://osv.dev/vulnerability/GO-2026-6975) and [x/net](https://osv.dev/vulnerability/GO-2026-7051) versions still match advisories. The client uses fixed upstream and local destinations, with its admin UI off and no trace export configured. These constraints do not rule out every advisory.
+As of 2026-12-23, the checks below found no path from these advisories to reading a folder without permission. Changes to the build or configuration require a new review.
 
-- [RustSec](https://rustsec.org/advisories/) also lists issues in serde_json and url versions from the pydantic-core source lock. The reviewed source showed no direct use of the affected deserialization or `Url::origin` calls. A source lock can include build and non-Windows targets. Follow updates and keep each instance private.
+- The two packages include [pypdf 7.4.2](https://pypdf.readthedocs.io/en/stable/meta/CHANGELOG.html). The [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) concerns a crash during ImageMath operations. Neither Windows package contains `PIL.ImageMath` or `PIL._imagingmath`. A full Pillow wheel still contains both modules.
+- Both packages contain pydantic-core 2.50.5, built with serde_json 1.0.151 and url 2.5.8. [JSON validation uses jiter](https://github.com/pydantic/pydantic/blob/v2.14.4/pydantic-core/src/validators/mod.rs#L484). We found no use of the affected [RawValue conversion](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), [nested RawValue parsing](https://rustsec.org/advisories/RUSTSEC-2026-0650.html), [boolean map keys](https://rustsec.org/advisories/RUSTSEC-2026-0659.html) or [URL origin calculation](https://rustsec.org/advisories/RUSTSEC-2026-0592.html). These versions still need upstream updates.
+- [OpenAI tunnel-client v0.0.23](https://github.com/openai/tunnel-client/releases/tag/v0.0.23) includes OpenTelemetry 1.43.0. The advisories cover [baggage parsing](https://pkg.go.dev/vuln/GO-2026-5158), [memory use](https://pkg.go.dev/vuln/GO-2026-6975), [attribute length limits](https://pkg.go.dev/vuln/GO-2026-6974) and [exporter URLs in logs](https://pkg.go.dev/vuln/GO-2026-6505). The client clears baggage and we do not configure a trace exporter. Some affected code is linked. The dependency itself has not been updated.
+- The same client uses Go 1.27.5, which includes fixes for [domain name processing](https://pkg.go.dev/vuln/GO-2026-7051) and [HTTP trailers](https://pkg.go.dev/vuln/GO-2026-7052). The separate x/net module is still at 0.62.0. The Windows binary showed public suffix functions from that module, with no matching IDNA or HTTP/2 functions from the affected module copy.
+- Paired starts a separately installed ngrok 3.39.17. Its Go 1.27.3 build has resource-use advisories and an [HTTPS proxy issue](https://pkg.go.dev/vuln/GO-2026-7049). The [launcher](../Gemini/external_agent.py) supplies a private configuration with no proxy and omits inherited proxy variables. The upstream client is not part of either download. Recheck these assumptions if you use another configuration.
 
 ## Local verification
 
-The Windows runs passed 405 Python tests for Tunnel, 698 for Paired and 14 side panel protocol tests. Both source entry points and both extracted launchers passed their offline self-tests.
+The Windows runs passed 407 Python tests for Tunnel, 701 for Paired and 14 side panel protocol tests. Both source entry points and both extracted launchers passed their offline self-tests.
 
 - Both downloads were extracted into paths with Chinese characters and spaces. All file hashes matched staging. Extraction stopped without overwriting an existing directory. The desktop status from each fresh profile showed disconnected, zero roots and zero tasks. Exiting did not save credentials.
 
 - Both builds previously failed OCR under non-ASCII installation paths. Each isolated, serial document worker now loads models relative to the application resources. [Tests](../Gemini/tests/test_ocr_model_path.py) check working directory restoration on success and failure. Packaged OCR passed.
-- After [rebuilding and replacing libiconv and libcharset](library-sources.md) from the included source, both applications passed their offline OCR checks. A GB18030 to UTF-8 conversion also passed.
+- The libiconv and libcharset DLLs and their corresponding source match the versions exercised in the [v0.1.0 replacement test](https://github.com/0BYM0/LocalFolderBridge/blob/v0.1.0/docs/review.md). See [build instructions](library-sources.md).
 - [External client tests](../Gemini/tests/test_external_agent.py) cover wrong executables, cancellation, refusal, loss and changed endpoints. We also started the official ngrok client against a local stub and checked process and temporary directory cleanup.
 
 ## Limits

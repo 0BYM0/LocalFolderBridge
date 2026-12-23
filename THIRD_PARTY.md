@@ -2,7 +2,7 @@
 
 [License](LICENSE) · [Notice](NOTICE) · [Build instructions](CONTRIBUTING.md)
 
-The project code, documentation, sample folders and artwork use the [Apache License 2.0](LICENSE). Third-party libraries, product names, cloud access and account features have separate terms. This page covers the two [Windows downloads](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0). The source checkout has no client binaries, credentials or trained data.
+The project code, documentation, sample folders and artwork use the [Apache License 2.0](LICENSE). Third-party libraries, product names, cloud access and account features have separate terms. This page covers the two [Windows downloads](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1). The source checkout has no client binaries, credentials or trained data.
 
 原创代码、文档、虚构样例和图标采用 Apache-2.0。第三方组件保留各自许可。平台名称只说明兼容性，项目不授予商标权、云服务或账号权限。下文列出 Windows 下载包的依赖。源码仓库不附带第三方可执行程序、用户凭据或识别数据。
 
@@ -22,7 +22,7 @@ The project code, documentation, sample folders and artwork use the [Apache Lice
 | tzdata 2026.6 | [Python package](https://pypi.org/project/tzdata/2026.6/) | Time zone database for the Windows runtime. |
 | PyInstaller 6.22.3 | [Bootloader exception](https://pyinstaller.org/en/stable/license.html) | The exception permits distribution of generated applications. It does not change the terms on bundled dependencies. |
 | NSIS 3.13 | [NSIS license](https://nsis.sourceforge.io/License) | Unicode stub with zlib compression. No optional plug-ins or LZMA module. |
-| GNU libiconv 1.18, including libcharset | [LGPL 2.1](https://opensource.org/license/lgpl-2-1) or later · [Source ZIP](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-library-sources.zip) | Two separately replaceable shared libraries. No GNU iconv command-line program. |
+| GNU libiconv 1.18, including libcharset | [LGPL 2.1](https://opensource.org/license/lgpl-2-1) or later · [Source ZIP](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-library-sources.zip) | Two separately replaceable shared libraries. No GNU iconv command-line program. |
 | Public Suffix List in libpsl | [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) | The source ZIP contains the matching `public_suffix_list.dat` and license. |
 | Visual C++ v14 x64 runtime | [Microsoft redistribution terms](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) | **External.** Use the system runtime or install it from Microsoft. |
 
@@ -30,7 +30,7 @@ The project code, documentation, sample folders and artwork use the [Apache Lice
 
 Each application contains `LICENSE`, `NOTICE`, a `licenses` directory and `_internal/assets/ThirdPartyNotices.txt`. Some upstream notices cover optional components or build tools. The Tunnel package also retains the client’s LICENSE, NOTICE, license inventory and SPDX file. The upstream inventory includes components from the original ZIP, including cloudflared, that are absent from this download.
 
-The two LGPL libraries remain separate DLLs. Modification for personal use and reverse engineering for debugging such modifications are permitted. Each package contains the [library source ZIP](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-library-sources.zip) including build recipes and patches. See [rebuild and replacement instructions](docs/library-sources.md). The same ZIP supplies the MPL source data.
+The two LGPL libraries remain separate DLLs. Modification for personal use and reverse engineering for debugging such modifications are permitted. Each package contains the [library source ZIP](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-library-sources.zip) including build recipes and patches. See [rebuild and replacement instructions](docs/library-sources.md). The same ZIP supplies the MPL source data.
 
 Both packages use three modified files from the Windows OCR wheel. In tesserocr, Tesseract and Lerc, the [staging script](tools/stage_windows.py) changes a private runtime import to `MSVCP140.dll` and updates the PE checksum. See `licenses/CHANGES.txt` for names and digests. Microsoft DLLs are neither modified nor included.
 

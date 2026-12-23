@@ -120,6 +120,55 @@ def test_interrupted_receive_does_not_look_like_a_delivery(monkeypatch):
     assert s["events"][0]["sent_us"] is None and "private-message" not in str(s)
 
 
+@pytest.mark.parametrize("state", ["anonymous", "revoked", "valid"])
+def test_mcp_authentication_precedes_dispatch_and_strips_private_headers(state):
+    from types import SimpleNamespace
+
+    server = endpoint.LocalServer()
+    server.address = "http://127.0.0.1:1234"
+    gateway = server.make_app()
+    reads, forwarded, replies = [], [], []
+    body = b'{"jsonrpc":"2.0","id":1,"method":"ping"}'
+
+    def verify(auth):
+        if auth != "Bearer temporary" or (reads and state == "revoked"):
+            return ""
+        return "mock-owner"
+
+    async def receive():
+        reads.append(1)
+        return {"type": "http.request", "body": body}
+
+    async def app(scope, receive, send):
+        forwarded.append(dict(scope["headers"]))
+        assert (await receive())["body"] == body
+        await send({"type": "http.response.start", "status": 200})
+        await send({"type": "http.response.body", "body": b"OK"})
+
+    async def send(event):
+        if "status" in event:
+            replies.append(event["status"])
+
+    gateway.pair = SimpleNamespace(origin=selfcheck.ORIGIN, verify=verify)
+    gateway.app = app
+    headers = [
+        (b"host", selfcheck.ORIGIN[8:].encode("ascii")), (b"x-forwarded-proto", b"https"),
+        (b"content-type", b"application/json"), (b"mcp-session-id", b"mock"),
+        (b"traceparent", b"private"), (b"baggage", b"private"), (b"cookie", b"private"),
+    ]
+    if state != "anonymous":
+        headers.append((b"authorization", b"Bearer temporary"))
+    scope = dict(type="http", method="POST", path="/mcp", client=("127.0.0.1", 1),
+                 query_string=b"", headers=headers)
+    asyncio.run(gateway(scope, receive, send))
+    assert len(reads) == int(state != "anonymous")
+    assert replies == [200 if state == "valid" else 401]
+    assert len(forwarded) == int(state == "valid")
+    if forwarded:
+        assert forwarded[0][b"mcp-session-id"] == b"mock"
+        assert not {b"authorization", b"cookie", b"baggage", b"traceparent"}.intersection(forwarded[0])
+
+
 def test_delayed_request_body_and_delayed_send_are_distinct():
     # Consume fake time inside each I/O operation. No wall-clock timing thresholds.
     from types import SimpleNamespace

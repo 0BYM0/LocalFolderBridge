@@ -8,9 +8,9 @@
 
 ## 从 EXE 启动
 
-用 Windows 10 或 11 的 x64 电脑和本机 NTFS 文件夹。已有 [Tunnel](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Tunnel-Windows-x64.exe) 或 [Paired](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Paired-Windows-x64.exe) 下载包时，无需安装 Python。想自己构建可直接看文末的[源码安装](#源码安装)。
+用 Windows 10 或 11 的 x64 电脑和本机 NTFS 文件夹。已有 [Tunnel](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Tunnel-Windows-x64.exe) 或 [Paired](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Paired-Windows-x64.exe) 下载包时，无需安装 Python。想自己构建可直接看文末的[源码安装](#源码安装)。
 
-1. 从[项目发布页](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0)下载对应的 EXE 和 [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/SHA256SUMS.txt)。在下载目录打开 PowerShell，执行下方命令，将所选文件的完整哈希与清单中同名一行核对。
+1. 从[项目发布页](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1)下载对应的 EXE 和 [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/SHA256SUMS.txt)。在下载目录打开 PowerShell，执行下方命令，将所选文件的完整哈希与清单中同名一行核对。
 
    ```powershell
    Get-FileHash -Algorithm SHA256 -Path '.\LocalFolderBridge-*-Windows-x64.exe' | Format-List Path, Hash

@@ -8,7 +8,7 @@
 
 请说明涉及的版本、Windows 和 Python 版本、预期权限范围和实际现象，只用虚构资料。不要提交密钥、隧道 ID、正在使用的网址、配对码、OAuth 数据、配置目录、真实路径或私人文档。不要把安全问题发到公开 Issue 或拉取请求里。
 
-目前维护最新源码和 [Windows 发布版](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0)。反馈时请写明所用程序和包版本。下载包未签名。请将程序、动态库和外部客户端放在只有你能写入的目录，并与共享资料分开。连接前请查看[已知依赖公告](docs/review.zh-CN.md)。
+目前维护最新源码和 [Windows 发布版](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1)。反馈时请写明所用程序和包版本。下载包未签名。请将程序、动态库和外部客户端放在只有你能写入的目录，并与共享资料分开。连接前请查看[已知依赖公告](docs/review.zh-CN.md)。
 
 ## 适用范围
 

@@ -168,6 +168,8 @@ health:
 admin_ui:
   enabled: false
   open_browser: false
+tracing:
+  enabled: false
 log:
   level: warn
   format: json

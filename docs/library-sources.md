@@ -1,6 +1,6 @@
 # Library sources for the Windows builds
 
-The two Windows downloads include `licenses/LocalFolderBridge-library-sources.zip`. The same ZIP is available from the [release page](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0). It is for people who want to inspect or change the libraries. Normal use needs no compiler.
+The two Windows downloads include `licenses/LocalFolderBridge-library-sources.zip`. The same ZIP is available from the [release page](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1). It is for people who want to inspect or change the libraries. Normal use needs no compiler.
 
 ## libiconv and libcharset
 

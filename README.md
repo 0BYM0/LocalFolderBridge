@@ -10,12 +10,12 @@ The model can browse subfolders, search text, read documents in sections and che
 
 ## Windows x64 downloads
 
-| Web app | Download v0.1.0 | What you need |
+| Web app | Download v0.1.1 | What you need |
 |---|---|---|
-| ChatGPT | [Tunnel · green window](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Tunnel-Windows-x64.exe) | A workspace with Secure MCP Tunnel. [Set up a tunnel that only you can use](ChatGPT/README.md). |
-| Gemini | [Paired · blue window, beta](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Paired-Windows-x64.exe) | Custom apps access and your own ngrok account. [Install ngrok separately and pair](Gemini/README.md). |
+| ChatGPT | [Tunnel · green window](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Tunnel-Windows-x64.exe) | A workspace with Secure MCP Tunnel. [Set up a tunnel that only you can use](ChatGPT/README.md). |
+| Gemini | [Paired · blue window, beta](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Paired-Windows-x64.exe) | Custom apps access and your own ngrok account. [Install ngrok separately and pair](Gemini/README.md). |
 
-Both downloads are **unsigned self-extracting EXEs**. The desktop UI is in Chinese. The English guides translate the buttons. [Verify the download](docs/quickstart.md) against [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/SHA256SUMS.txt), extract to a new folder and start the program inside it. Keep `_internal` next to the program. You don't need Python or a browser extension. If the Visual C++ runtime is missing, use [Microsoft’s latest v14 x64 package](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+Both downloads are **unsigned self-extracting EXEs**. The desktop UI is in Chinese. The English guides translate the buttons. [Verify the download](docs/quickstart.md) against [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/SHA256SUMS.txt), extract to a new folder and start the program inside it. Keep `_internal` next to the program. You don't need Python or a browser extension. If the Visual C++ runtime is missing, use [Microsoft’s latest v14 x64 package](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
 For a first run, share only the included [fictional greenhouse folder](examples/greenhouse). Substitute its full path in the question above, then [check the answer against the files](docs/quickstart.md#check-the-answer).
 
@@ -29,4 +29,4 @@ Gemini can ask for confirmation again, stall or leave no recoverable answer. Ver
 
 This independent project provides local software. Each person runs a private instance with their own accounts. No affiliation with OpenAI, Google or ngrok.
 
-[Release notes](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0) · [Optional side panel](docs/side-panel.md) · [Build and test](CONTRIBUTING.md) · [Release checks](docs/review.md) · [Apache-2.0](LICENSE) · [Third-party licenses](THIRD_PARTY.md)
+[Release notes](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1) · [Optional side panel](docs/side-panel.md) · [Build and test](CONTRIBUTING.md) · [Release checks](docs/review.md) · [Apache-2.0](LICENSE) · [Third-party licenses](THIRD_PARTY.md)

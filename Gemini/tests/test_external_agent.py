@@ -30,12 +30,19 @@ def test_missing_and_unapproved_executables_never_start(tmp_path):
 def test_only_the_child_receives_the_token(tmp_path, monkeypatch):
     token = secrets.token_urlsafe(32)
     monkeypatch.setenv("NGROK_API_KEY", "unrelated")
-    monkeypatch.setenv("HTTPS_PROXY", "http://example.invalid")
+    excluded = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NGROK_CONFIG",
+                "NGROK_PROXY_URL", "OTEL_EXPORTER_OTLP_ENDPOINT")
+    for name in excluded:
+        monkeypatch.setenv(name, "https://example.invalid")
     monkeypatch.setenv("GITHUB_TOKEN", "unrelated")
     command = agent.arguments(Path("ngrok.exe"), LOCAL, tmp_path / "agent.yml")
     env = agent.environment(tmp_path, token)
     assert env["NGROK_AUTHTOKEN"] == token
-    assert not {"NGROK_API_KEY", "HTTPS_PROXY", "GITHUB_TOKEN"}.intersection(env)
+    assert not {"NGROK_API_KEY", "GITHUB_TOKEN", *excluded}.intersection(k.upper() for k in env)
+    assert "proxy_url" not in agent.CONFIG and "https://example.invalid" not in str(command)
+    options = [arg.split("=", 1)[0] for arg in command if arg.startswith("--")]
+    assert options.count("--config") == 1 and not any("proxy" in name for name in options)
+    assert command[command.index("--config") + 1] == str(tmp_path / "agent.yml")
     assert token not in str(command) + agent.CONFIG
     assert "--inspect=false" in command and "web_addr: false" in agent.CONFIG
     assert all(k + ": false" in agent.CONFIG for k in ("update_check", "remote_management"))

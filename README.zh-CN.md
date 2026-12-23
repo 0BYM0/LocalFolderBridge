@@ -10,12 +10,12 @@
 
 ## 下载 Windows x64 版
 
-| 使用场景 | 下载 v0.1.0 | 首次配置 |
+| 使用场景 | 下载 v0.1.1 | 首次配置 |
 |---|---|---|
-| ChatGPT 网页版 | [Tunnel · 绿色窗口](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Tunnel-Windows-x64.exe) | [配置个人专用隧道](ChatGPT/README.zh-CN.md)。需要工作区支持 Secure MCP Tunnel，且只有你能通过这条隧道发起请求。 |
-| Gemini 网页版 | [Paired · 蓝色窗口，测试版](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Paired-Windows-x64.exe) | [安装 ngrok 并配对](Gemini/README.zh-CN.md)。需要 Custom apps 权限和自己的 ngrok 账号。 |
+| ChatGPT 网页版 | [Tunnel · 绿色窗口](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Tunnel-Windows-x64.exe) | [配置个人专用隧道](ChatGPT/README.zh-CN.md)。需要工作区支持 Secure MCP Tunnel，且只有你能通过这条隧道发起请求。 |
+| Gemini 网页版 | [Paired · 蓝色窗口，测试版](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/LocalFolderBridge-Paired-Windows-x64.exe) | [安装 ngrok 并配对](Gemini/README.zh-CN.md)。需要 Custom apps 权限和自己的 ngrok 账号。 |
 
-两个下载都是**未签名的自解压 EXE**，程序界面为中文。按[快速入门](docs/quickstart.zh-CN.md)核对 [SHA-256](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/SHA256SUMS.txt)，解压到新目录，再打开里面的程序。保留 `_internal` 文件夹。无需安装 Python 或浏览器扩展。缺少运行库时请从[微软官网](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)安装最新的 Visual C++ v14 x64 运行库。
+两个下载都是**未签名的自解压 EXE**，程序界面为中文。按[快速入门](docs/quickstart.zh-CN.md)核对 [SHA-256](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.1/SHA256SUMS.txt)，解压到新目录，再打开里面的程序。保留 `_internal` 文件夹。无需安装 Python 或浏览器扩展。缺少运行库时请从[微软官网](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)安装最新的 Visual C++ v14 x64 运行库。
 
 第一次建议只共享随包附带的[虚构样例](examples/示例文件夹)，把上面的问题换成实际路径。[查看答案和原始数据](docs/quickstart.zh-CN.md#核对答案)。
 
@@ -27,4 +27,4 @@
 
 Gemini 有时会重复确认、长时间等待或没有可恢复的回答。请核对原件，重要对话请重新打开检查。两版均由使用者自行部署。项目不提供共享服务器、账号或平台权限，与 OpenAI、Google 和 ngrok 无隶属关系。
 
-[完整发布说明](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0) · [可选侧栏](docs/side-panel.zh-CN.md) · [构建与测试](CONTRIBUTING.md) · [发布核对](docs/review.zh-CN.md) · [Apache-2.0](LICENSE) · [第三方许可](THIRD_PARTY.md)
+[完整发布说明](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.1) · [可选侧栏](docs/side-panel.zh-CN.md) · [构建与测试](CONTRIBUTING.md) · [发布核对](docs/review.zh-CN.md) · [Apache-2.0](LICENSE) · [第三方许可](THIRD_PARTY.md)

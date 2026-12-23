@@ -8,6 +8,9 @@ import tempfile
 
 COMPILER = {
     "Bin/makensis.exe": "65343c225ec88393cc4453b0963caf63f763f42f48cb55736d51893ff2e29d4a",
+    "Bin/zlib1.dll": "c78eab41b346598736be1196eb949660b710356ad83204f6ef5bf9585c94731e",
+    # NSIS loads its default stub before reading SetCompressor /SOLID.
+    "Stubs/zlib-x86-unicode": "577beebf93003432c0104641d8a7e49ca8366253eece062dd5bec8ad2ad87a09",
     "Stubs/zlib_solid-x86-unicode": "5c376c4b417d81cb17fcb576471b64abb49d6d99ef75699d4968d803ea5d5f4e",
     "Contrib/Language files/English.nlf": "1af27bb146b370531de867dc8eaabb8203504c488294b01a0980e2e6f5a84ea0",
     "Contrib/Language files/SimpChinese.nlf": "4d03518f6b472fa46d7b3719ded4eff0f1a458893feb0d0b7da2a29d65027657",
@@ -70,11 +73,11 @@ Name "LocalFolderBridge-@ADAPTER@"
 OutFile "@OUTPUT@"
 InstallDir "$EXEDIR\LocalFolderBridge-@ADAPTER@"
 Icon "@INPUT@\_internal\assets\folder.ico"
-VIProductVersion "0.1.0.0"
+VIProductVersion "0.1.1.0"
 VIAddVersionKey /LANG=1033 "ProductName" "LocalFolderBridge"
 VIAddVersionKey /LANG=1033 "CompanyName" "LocalFolderBridge contributors"
 VIAddVersionKey /LANG=1033 "FileDescription" "LocalFolderBridge @ADAPTER@ portable files for Windows x64"
-VIAddVersionKey /LANG=1033 "FileVersion" "0.1.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "0.1.1"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright 2026 LocalFolderBridge contributors"
 
 Page directory
