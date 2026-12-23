@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LocalFolderBridge Side Panel</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="protocol.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <img width="34" height="34" src="folder48.png" alt="">
+    <div class="title"><h1>本地文件夹</h1><div id="mode">Gemini 普通 Chat</div></div>
+    <button hidden id="disconnect" class="quiet danger">结束共享</button>
+  </header>
+  <main>
+    <form id="connect">
+      <h2>想让 Gemini 读哪个文件夹？</h2>
+      <p>打开蓝色程序，点「Neon Chat 直连」。选好模型和思考强度，在本标签申请目录。</p>
+      <label for="path">这台电脑上的目录</label>
+      <input id="path" required maxlength="1000" placeholder="例如 D:\资料\实验记录" autocomplete="off" spellcheck="false">
+      <p class="small">完整路径只发到本机程序。请选具体子目录，避免包含私人材料。</p>
+      <button class="primary" id="request">申请只读访问</button>
+    </form>
+    <section hidden id="pending">
+      <h2>请在蓝色窗口确认</h2>
+      <p>核对目录和下方提示码。一致时，选好分钟数，点「允许只读」。回到原标签即可继续。</p>
+      <output id="tag"></output>
+      <p id="awaitPath" class="path"></p>
+    </section>
+    <section hidden id="paused">
+      <h2>已暂停本题</h2>
+      <p>请回到申请目录的 Gemini 标签页。目录授权仍按原定时间到期，已停止自动补充。</p>
+      <p id="confirm" hidden>页面已刷新。请核对当前账号、对话和模型与之前一致。</p>
+      <button id="resume" hidden class="primary">确认是原对话，继续使用目录</button>
+    </section>
+    <section hidden id="workspace">
+      <div class="folder-tab"><span>只读</span><time id="remaining">—</time></div>
+      <div class="folder">
+        <div class="path" id="folder"></div>
+        <div class="file-caption"><span id="summary"></span><button class="link" id="clear">清空选择</button></div>
+        <div class="folder-tools">
+          <button class="link" id="up" hidden>↑ 返回上一级</button>
+          <button class="link" id="refresh" title="重新列出当前层，清空勾选与筛选">刷新列表</button>
+        </div>
+        <input type="search" autocomplete="off" spellcheck="false" id="search" placeholder="仅筛选当前层文件（可选）" aria-label="筛选当前层文件">
+        <div id="files" role="group" aria-label="可用文档"></div>
+        <div id="limits" class="small"></div>
+      </div>
+      <div id="prepare">
+        <h2>在 Gemini 输入框写问题</h2>
+        <p class="small">先别发送。点下方按钮预览，核对后再追加到草稿。</p>
+        <textarea id="question" rows="1" maxlength="2400" spellcheck="false" aria-label="备用问题" placeholder="或在这里写问题（选填）"></textarea>
+        <div class="one-file">
+          <input id="filename" aria-label="当前目录下的文件路径" placeholder="例如 数据/第七天.csv" autocomplete="off" spellcheck="false" maxlength="1500">
+          <button id="byName" disabled>按路径预览</button>
+        </div>
+        <div class="options">
+          <button id="askIndex" class="primary">让模型选文件</button>
+          <button id="direct" disabled>直接带上所选</button>
+        </div>
+        <p class="small" id="scope">不勾选时先发文件名，正文等模型选定后再预览。</p>
+      </div>
+      <section id="review" hidden>
+        <div class="review-heading"><h2 id="previewTitle">发送前核对</h2><span id="length"></span></div>
+        <pre id="preview" tabindex="0"></pre>
+        <div id="autoBox">
+          <label class="check"><input type="checkbox" id="auto">允许本题自动补充并发送，最多 2 条</label>
+          <p class="small" id="autoInfo">首条由你发送。开启后，已核对的匹配清单和选读正文可各占一条，直接发送给 Google。每次最多读 4 份。新文件名和子目录内容仍需核对。</p>
+        </div>
+        <p class="warn">点「填入 Chat」后，资料将出现在网页中，Google 可能处理这些内容。</p>
+        <div class="options"><button class="primary" id="insert">填入 Chat</button><button id="copy">复制预览</button></div>
+      </section>
+      <section id="tracking" aria-live="polite" hidden>
+        <h2 id="trackingTitle">等待你发送草稿</h2>
+        <p id="receipt"></p>
+        <p id="trail"></p>
+        <div id="choice" class="path"></div>
+        <button id="next" class="primary" hidden>预览模型选取的内容</button>
+        <button id="halt" class="quiet danger" hidden>停止自动补充</button>
+      </section>
+      <button id="restart" class="link" hidden>返回文件列表</button>
+      <button id="newQuestion" class="link">下一题</button>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <details id="help">
+      <summary>怎么用？哪些信息会发出去？</summary>
+      <p>普通 Chat 无需 @ 应用。只在当前标签页工作。写明相对路径即可，无需勾选。要查子目录里的文件，请保持筛选框为空。想精确控制范围，可勾选 1 至 8 份文档后直接预览，也可以限定清单后让模型选择。</p>
+      <p>支持文本、代码、CSV、PDF 文字层及 Office 文档。默认只列当前层。模型可展开子目录，或按文件名跨层查找。每层或每次匹配最多保留 500 项，每批最多 100 项。长文本可能节选。图片和扫描页不会自动识别。</p>
+      <p>文件有变化时请点「刷新列表」，核对新文件名并重新选择。每轮选读、查找和翻页合计最多 6 步。仍有余段时，等本轮回复出现后可手动预览下一段，逐次核对并发送。</p>
+      <p>本机连接不经过 ngrok。预览留在扩展里，填入网页的相对文件名和内容可能由 Google 处理。自动补充也会占用对话额度。只使用愿意分享的资料。</p>
+      <p>计数仅表示本次提问中与预览一致的新消息在对话里可见。文件名和正文分开统计。网页草稿、手动复制和改写的消息不计入。网页出现拒答时不会自动重试。</p>
+      <p>切出或关闭侧栏会停止本题。回到原标签可继续使用目录，刷新后请核对账号和对话。结束共享、原标签关闭或期限届满后需重新申请。已填入的资料不会被收回。</p>
+      <p>如果无法识别 Gemini 页面，请刷新后重试，或用桌面程序的「本机摘录」。</p>
+    </details>
+  </main>
+</body>
+</html>

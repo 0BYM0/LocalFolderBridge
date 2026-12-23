@@ -1,0 +1,41 @@
+name: "Bug report · 问题反馈"
+description: "Use fictional data only. 安全问题请先阅读 SECURITY.md。"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For an access boundary or privacy concern, follow SECURITY.md privately.
+        Never paste keys, live URLs, pairing codes, private paths, raw logs or screenshots.
+        权限或隐私问题请走私下报告渠道。请勿粘贴密钥、在线地址、配对码、实际路径、原始日志或截图。
+  - type: dropdown
+    id: route
+    attributes:
+      label: "Connection · 连接方式"
+      options:
+        - Tunnel
+        - Paired (native MCP)
+        - Paired (optional Chrome side panel)
+        - Offline / build
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Build, Windows and Python versions · 构建、系统及 Python 版本"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Reproduction with the fictional sample · 用虚构样例复现"
+      description: "Describe the steps, expected outcome and actual outcome. 请说明操作、预期和实际结果。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: "Privacy · 隐私"
+      options:
+        - label: "I used fictional data and removed identifiers. 我仅使用虚构样例并移除了身份信息。"
+          required: true

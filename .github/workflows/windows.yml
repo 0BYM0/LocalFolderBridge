@@ -1,0 +1,58 @@
+name: Windows source checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Windows x64 / ${{ matrix.adapter }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: [ChatGPT, Gemini]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: matrix.adapter == 'Gemini'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the source inventory
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -B -X utf8 tools/check_source.py --tracked
+          python -B -X utf8 -m unittest discover -s tools -p 'test_*.py'
+      - name: Install and test a clean adapter copy
+        shell: pwsh
+        env:
+          ADAPTER: ${{ matrix.adapter }}
+          PYTHONDONTWRITEBYTECODE: '1'
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $target = Join-Path $env:RUNNER_TEMP 'lfb-check'
+          Copy-Item -LiteralPath $env:ADAPTER -Destination $target -Recurse
+          Set-Location -LiteralPath $target
+          python -m venv .venv
+          $py = '.\.venv\Scripts\python.exe'
+          & $py -m pip install --only-binary=:all: --require-hashes -r requirements-lock.txt
+          & $py -m pip check
+          & $py -B -X utf8 build.py --prepare
+          & $py -B -X utf8 -m pytest tests -q -p no:cacheprovider
+          & $py -B -X utf8 main.py --self-test
+          if ($env:ADAPTER -eq 'Gemini') {
+            node --test tests/chat_protocol.test.cjs
+          }

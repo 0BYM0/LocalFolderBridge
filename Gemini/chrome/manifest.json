@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "LocalFolderBridge Side Panel",
+  "version": "1.17.0",
+  "minimum_chrome_version": "116",
+  "description": "在 Gemini 普通 Chat 使用 Windows 上的只读目录。按层浏览、跨层查文件名、按编号选读，不改变模型或思考强度。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvEa/4jJmIPr8OYnGQXkULUX9bUggy5c1KgE+UFxZYLFHLPMFHyXe2ZsqG9e6hxP6ECCedJ8t4rTfN19Nj75Ky4j6AG3S64bpIG5WhEEbWAQfL/bI1Epg7H5swRk8CK49RmuIj9psgFKfRHb+VswU4vgt917KW2TAMBa0vxino6g49iG5UiypbpT9BpRRuPGPhiw2yaJ4pDWT/qTidZbO0n7dSaKRmE9AL6kwbleqIOzVxLewZed7B9DIjPSCgLbdZY7VTDdKIVYsaxNvzVFxkEuICooVPeywiQOjklDkq2/lEuGExcCUPulVAcVHAZJZL/BC8MUHrTTb/7Um4XxXewIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "http://127.0.0.1:47843/*"
+  ],
+  "icons": {
+    "16": "folder16.png",
+    "32": "folder32.png",
+    "48": "folder48.png",
+    "128": "folder128.png"
+  },
+  "action": {
+    "default_title": "打开 LocalFolderBridge Side Panel"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "protocol.js",
+        "page.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:47843; frame-src 'none'; form-action 'none'; base-uri 'none'"
+  }
+}
