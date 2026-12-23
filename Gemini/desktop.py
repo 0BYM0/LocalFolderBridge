@@ -21,6 +21,7 @@ import excerpts
 from chat_bridge import ChatServer
 from chat_view import ChatView
 from connection import BASE_DIR, Connection
+from external_agent import DOWNLOAD as AGENT_DOWNLOAD
 from endpoint import VERSION
 from filesystem import Denied
 from report_view import ReportView
@@ -43,7 +44,7 @@ EXTENSION_GUIDE = "https://developer.chrome.com/docs/extensions/get-started/tuto
 
 def open_link(url):
     """Only called by a click on a fixed, bundled link. No automation or profile access."""
-    if url not in (KEYS, PLUGINS, CHAT, DEV, GUIDE, DOMAINS, EXTENSION_GUIDE):
+    if url not in (KEYS, PLUGINS, CHAT, DEV, GUIDE, DOMAINS, EXTENSION_GUIDE, AGENT_DOWNLOAD):
         return
     for folder in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
         if os.environ.get(folder):
@@ -141,9 +142,9 @@ class Desktop:
         self.link(footer, "使用说明", self.show_guide).pack(side="left", padx=p(20))
         self.excerpt_button = self.link(footer, "本机摘录", self.show_excerpts)
         self.excerpt_button.pack(side="left")
-        self.chrome_button = self.link(footer, "Neon Chat 直连", self.show_chrome)
+        self.chrome_button = self.link(footer, "侧栏直连", self.show_chrome)
         self.chrome_button.pack(side="left", padx=p(20))
-        self.label(footer, f"源码预览版   /   v{VERSION}", 12, MUTED).pack(side="right")
+        self.label(footer, f"Paired 测试版   /   v{VERSION}", 12, MUTED).pack(side="right")
         self.page = self.frame(root, CARD, border=True)
         self.page.pack(fill="both", expand=True, padx=p(28))
         self.setup = self.frame(self.page, CARD)
@@ -271,14 +272,17 @@ class Desktop:
         header = self.frame(page)
         header.pack(fill="x")
         self.label(header, "原生应用  ·  ngrok", 20, bold=True).pack(side="left")
-        self.button(header, "Neon Chat 直连  →", self.show_chrome, "quiet", 13).pack(side="right")
+        self.button(header, "侧栏直连  →", self.show_chrome, "quiet", 13).pack(side="right")
         self.label(
             page,
-            "首次使用请获取并填写 ngrok 令牌，点右侧「逐次确认」完成配对。已配对可直接选目录。",
+            "首次使用先下载 ngrok，把 ngrok.exe 放在本程序旁。填好令牌后，点「逐次确认」配对。",
             14,
             MUTED,
             wrap=560,
         ).pack(anchor="w", pady=(p(9), p(7)))
+        self.link(header, "下载 ngrok ↗", lambda: open_link(AGENT_DOWNLOAD)).pack(
+            side="right", padx=p(12)
+        )
         self.key_entry = self.input(page, "ngrok Authtoken", KEYS, "获取 Authtoken", self.key, True)
         self.label(
             page, "只粘贴令牌本身。不要填入命令、OpenAI 密钥或 Google 密码。", 13, MUTED, wrap=565
@@ -1139,7 +1143,7 @@ class Desktop:
                 )
                 return
             if not messagebox.askokcancel(
-                "切换到 Neon Chat 直连",
+                "切换到 侧栏直连",
                 "切换将断开当前 ngrok 连接，保留原配对。需要使用原生应用时，关闭直连并重新连接即可。",
                 parent=self.root, default="cancel",
             ):
@@ -1177,7 +1181,7 @@ class Desktop:
         for title, detail, link, url in (
             (
                 "原生应用  ·  连接与配对",
-                "点「连接 ngrok」。首次请先填写 Authtoken。用 Gemini 的 Create custom app 添加 MCP 地址，在电脑确认配对码。",
+                "先将官方下载的 ngrok.exe 放在本程序旁。填 Authtoken，点「逐次确认」。在 Gemini 添加 MCP 地址后，在电脑核对配对码。",
                 "打开 Gemini",
                 PLUGINS,
             ),
@@ -1195,7 +1199,7 @@ class Desktop:
             ),
             (
                 "可选直连  ·  启动直连",
-                "点「Neon Chat 直连」。在 Chrome 点扩展图标，填目录并申请。在这台电脑核对提示码和路径，允许后从侧栏预览，首条由你发送。",
+                "点「侧栏直连」。在 Chrome 点扩展图标，填目录并申请。在这台电脑核对提示码和路径，允许后从侧栏预览，首条由你发送。",
                 "开始对话",
                 CHAT,
             ),

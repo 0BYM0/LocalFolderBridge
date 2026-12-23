@@ -8,8 +8,8 @@ This adapter connects a private Windows MCP server to **ChatGPT** through an out
 
 - Check that your ChatGPT workspace lets you add a custom MCP server and select **Tunnel**. UI labels and access depend on the account and workspace.
 - Open [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels). Creating a tunnel and running a client require different permissions. Check the [official Secure MCP Tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
-- A published source project lets each user run a private instance. It does not turn a private tunnel into a public plugin or a shared login service.
-- Follow the [source setup](../docs/quickstart.md) in the `ChatGPT` directory. Keep the desktop app open. The green window says **LocalFolderBridge · Tunnel**.
+- Each person runs a private instance. A private tunnel cannot be submitted as a public plugin or offered as a shared login service.
+- Follow the [quick start](../docs/quickstart.md). Open `LocalFolderBridge-Tunnel.exe` and keep the green desktop window open. The Windows download includes the pinned tunnel client.
 
 ## First connection
 

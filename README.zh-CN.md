@@ -1,35 +1,30 @@
 # LocalFolderBridge
 
-[English](README.md) · **简体中文** · [从这里开始](docs/quickstart.zh-CN.md) · [隐私说明](PRIVACY.zh-CN.md) · [安全说明](SECURITY.zh-CN.md)
+[English](README.md) · **简体中文** · [快速入门](docs/quickstart.zh-CN.md) · [隐私](PRIVACY.zh-CN.md) · [安全](SECURITY.zh-CN.md)
 
-在 Windows 上选定一个文件夹，用自己的账号连接自定义 MCP 应用，然后在网页聊天里给出路径和问题。模型可以浏览子目录、搜索文本、分段阅读长文，再打开其他资料交叉核对。
+在 Windows 上选一个文件夹，在网页聊天中选中你的应用，然后直接提问。
 
-**源码预览版 · Windows x64 · Python 3.12 · 中文界面**。本项目独立开发，不提供集中托管的文件服务，与 OpenAI、Google 和 ngrok 无隶属或背书关系。
+> 请阅读 C:\lfb\examples\示例文件夹。哪种植物在第七天的发芽率最高？写出计算过程、观察编号和两处资料的相对路径。
 
-| 按使用平台选一版 | 连接方式 | 安装前先确认 |
+模型可以自己浏览子目录、检索文本、分段阅读文档并交叉核对。两个程序都使用平台的自定义 MCP 入口。下载前先确认你的账号有相应权限。
+
+## 下载 Windows x64 版
+
+| 使用场景 | 下载 v0.1.0 | 首次配置 |
 |---|---|---|
-| [专用隧道版](ChatGPT/README.zh-CN.md)，适用于 ChatGPT | 自己独享的 OpenAI Secure MCP Tunnel | 工作区支持通过隧道添加自定义 MCP 服务器，入口只允许你本人使用。 |
-| [配对版](Gemini/README.zh-CN.md)，适用于 Gemini，测试阶段 | 个人 ngrok HTTPS 地址和 OAuth 配对 | 账号符合自定义应用的开放条件，有独立的 ngrok 账号或专用域名。 |
+| ChatGPT 网页版 | [Tunnel · 绿色窗口](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Tunnel-Windows-x64.exe) | [配置个人专用隧道](ChatGPT/README.zh-CN.md)。需要工作区支持 Secure MCP Tunnel，且只有你能通过这条隧道发起请求。 |
+| Gemini 网页版 | [Paired · 蓝色窗口，测试版](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Paired-Windows-x64.exe) | [安装 ngrok 并配对](Gemini/README.zh-CN.md)。需要 Custom apps 权限和自己的 ngrok 账号。 |
 
-### 用虚构样例试一次
+两个下载都是**未签名的自解压 EXE**，程序界面为中文。按[快速入门](docs/quickstart.zh-CN.md)核对 [SHA-256](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/SHA256SUMS.txt)，解压到新目录，再打开里面的程序。保留 `_internal` 文件夹。无需安装 Python 或浏览器扩展。缺少运行库时请从[微软官网](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist)安装最新的 Visual C++ v14 x64 运行库。
 
-1. [准备独立 Python 环境并运行离线自检](docs/quickstart.zh-CN.md)。自检不需要账号密钥。
-2. 按上表任选一份接入教程，只授权[虚构样例目录](examples/示例文件夹)，不要授权整个项目。
-3. 新建网页对话，选中应用，把下方路径换成自己刚授权的完整路径。
+第一次建议只共享随包附带的[虚构样例](examples/示例文件夹)，把上面的问题换成实际路径。[查看答案和原始数据](docs/quickstart.zh-CN.md#核对答案)。
 
-> 请阅读 C:\lfb\examples\示例文件夹，哪一种植物第七天的发芽率最高？给出计算过程、观察编号和两处原文的相对路径。
+## 共享范围
 
-[核对标准答案并安全断开](docs/quickstart.zh-CN.md#核对答案)。两版使用同一份中文样例。
+- **只读保护的是原文件。** 路径、目录清单、返回的文字和图片可能经过连接服务发送给聊天平台。只共享你愿意交给平台处理的资料。
+- 持续授权覆盖整条专用隧道或当前配对，可读取所选目录中允许访问的子目录和新增文件。关闭聊天页后，授权可能仍然有效。结束时回到桌面程序点击「断开并清空」。
+- 支持文本、代码、CSV、PDF、DOCX、XLSX、PPTX 和常见图片。[文件大小和读取限制](docs/quickstart.zh-CN.md#读取限制)会影响结果。持续模式默认按 PDF 页面识别，开启文字层可能读到遮挡内容。
 
-### 授权后会发生什么
+Gemini 有时会重复确认、长时间等待或没有可恢复的回答。请核对原件，重要对话请重新打开检查。两版均由使用者自行部署。项目不提供共享服务器、账号或平台权限，与 OpenAI、Google 和 ngrok 无隶属关系。
 
-- **只读**限制的是文件操作。路径、目录清单、返回的文字和图片仍可能离开电脑。共享范围包括允许访问的子目录和后续新增文件。
-- 持续授权面向**整条专用隧道或当前配对**。关掉网页或释放单个任务后，主目录可能仍在共享。结束时请在桌面程序点击「断开并清空」。
-- 持续模式默认只识别 PDF 画面，其他模式可能读到被遮挡的文字层。建议只共享真正脱敏的副本。
-- 支持文本、代码、CSV、PDF、DOCX、XLSX、PPTX 和常见图片，具体见[读取限制](docs/quickstart.zh-CN.md#读取限制)。是否调用工具由模型决定。检索范围不完整、有跳过或网页没有回答时，不能据此认定文件中没有相关信息。
-
-### 当前状态
-
-两版独立构建、独立运行，组件版本分别为 1.5.0 和 1.17.0。本次源码预览另行隔离本机配置、更新 PDF 解析依赖并校验 Windows 依赖包摘要。**此仓库不附预编译程序。** 网页响应时间、是否完整取证、重复确认和答案保存均受平台影响。尤其是 Gemini，仍可能长时间等待或不显示回答。重要结论请核对原件。
-
-[可选侧栏](docs/side-panel.zh-CN.md) · [审查范围](docs/review.zh-CN.md) · [参与贡献与本机构建](CONTRIBUTING.md) · [Apache-2.0 许可证](LICENSE) · [第三方组件](THIRD_PARTY.md)
+[完整发布说明](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0) · [可选侧栏](docs/side-panel.zh-CN.md) · [构建与测试](CONTRIBUTING.md) · [发布核对](docs/review.zh-CN.md) · [Apache-2.0](LICENSE) · [第三方许可](THIRD_PARTY.md)

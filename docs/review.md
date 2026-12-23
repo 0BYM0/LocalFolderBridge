@@ -1,15 +1,15 @@
-# Source preview review · 2026-12-23
+# Windows v0.1.0 release checks
 
 [Home](../README.md) · [简体中文](review.zh-CN.md) · [Security policy](../SECURITY.md) · [Data flow](../PRIVACY.md)
 
-This page records an engineering review of the Windows source preview. It is limited to the inspected files and local test environments. It is not an independent security certification, a penetration test, a legal opinion or a live service guarantee.
+Checked on Windows x64 on 2026-12-23 with fictional documents and local endpoints. Package v0.1.0 contains Tunnel 1.5.0 or Paired 1.17.0.
 
-## What changed for the preview
+## What ships
 
-- The tree contains reviewed sources, original icons, tests, guides and fictional samples. It excludes prior Git history, working profiles, private handover material, original field logs, generated notices, build output and downloaded clients or models.
-- Separate Windows data directories, single-instance identifiers, local status pipes and executable names distinguish the two preview adapters. The optional extension has its own public identifier and uses port 47843. A public identifier is not an authentication secret. Do not reuse another deployment's tunnel or domain.
-- Python dependencies are version- and hash-pinned for CPython 3.12 on Windows x64. Both builders select named project assets. The Tunnel builder selects five specific vendor files. The build environment's dependency inventory is limited to the lock file for Python distribution notices.
-- Existing read-only behavior and desktop approvals are retained. New tests protect the separate profiles, packaging boundaries and extension agreement. See the [Tunnel tests](../ChatGPT/tests/test_public_profile.py) and [Paired tests](../Gemini/tests/test_public_profile.py).
+- The repository contains source, tests, original icons, guides and samples. The downloads add the runtime, OCR models, [third-party notices and corresponding source](../THIRD_PARTY.md). They contain no active account, tunnel configuration, folder grants or pairing state.
+- The adapters have separate data directories, single-instance identifiers and status pipes. The optional extension uses a public ID and local port 47843. Use a separate, private tunnel or domain for each instance.
+- Paired verifies a separately installed ngrok client. The downloads omit the ngrok SDK, ngrok client and Microsoft runtime binaries. Tunnel carries the original OpenAI client without the separate cloudflared executable from the upstream ZIP.
+- Checks covered user paths, chat links, credentials, native dependencies and Python archives. The extension manifest has a public key to keep its ID stable. The Go dependency list contains module checksums.
 
 ## Controls and residual risk
 
@@ -24,16 +24,21 @@ This page records an engineering review of the Windows source preview. It is lim
 
 ## Dependency review
 
-The earlier PDF reader pin, pypdf 6.19.0, carried published advisories. The preview uses [pypdf 7.4.2](https://pypdf.readthedocs.io/en/stable/meta/CHANGELOG.html) and retests extraction and page handling. The selected wheel hashes were compared with PyPI release metadata. The absence of a listed advisory cannot guarantee safety. Recheck before publishing.
+- Both downloads use [pypdf 7.4.2](https://pypdf.readthedocs.io/en/stable/meta/CHANGELOG.html). [The Pillow 13.0.0 advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) concerns ImageMath. The application does not use it. The Windows builds exclude `PIL.ImageMath` and `PIL._imagingmath`. The full wheel installed for source builds still contains them.
+- We compared the [vendor report](https://github.com/openai/tunnel-client/releases/download/v0.0.23/tunnel-client-v0.0.23-vulnerability-report.json) for [tunnel-client v0.0.23](https://github.com/openai/tunnel-client/releases/tag/v0.0.23) against module names and versions in the selected executable. High-severity entries did not match the selected binary. [OpenTelemetry](https://osv.dev/vulnerability/GO-2026-6975) and [x/net](https://osv.dev/vulnerability/GO-2026-7051) versions still match advisories. The client uses fixed upstream and local destinations, with its admin UI off and no trace export configured. These constraints do not rule out every advisory.
 
-**Open item.** [Pillow GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) covers 13.0.0. No patched release was listed at review time. No direct use of the affected ImageMath operation was found in the adapter sources. Both use an explicit image-format list. That check does not prove the absence of indirect exposure. Review updates before accepting untrusted images.
+- [RustSec](https://rustsec.org/advisories/) also lists issues in serde_json and url versions from the pydantic-core source lock. The reviewed source showed no direct use of the affected deserialization or `Url::origin` calls. A source lock can include build and non-Windows targets. Follow updates and keep each instance private.
 
-## Source and workflow checks
+## Local verification
 
-The offline [source check](../tools/check_source.py) and all five of its regression tests passed. A clean local Git import included every source file. The manual Windows workflow passed actionlint 1.7.12. A redacted Gitleaks 8.30.1 directory scan flagged one value, `key` in [the extension manifest](../Gemini/chrome/manifest.json). It decoded to a 2048-bit RSA **public** key in SubjectPublicKeyInfo format. Chrome uses it for a stable extension ID. No signing key or account credential is needed in the manifest. Review any change to the key separately. No scanner rule was disabled.
+The Windows runs passed 405 Python tests for Tunnel, 698 for Paired and 14 side panel protocol tests. Both source entry points and both extracted launchers passed their offline self-tests.
 
-## Verification scope
+- Both downloads were extracted into paths with Chinese characters and spaces. All file hashes matched staging. Extraction stopped without overwriting an existing directory. The desktop status from each fresh profile showed disconnected, zero roots and zero tasks. Exiting did not save credentials.
 
-The review used fictional data and local endpoints. The main regression runs passed **403 tests for Tunnel**, **688 for Paired** and **14 Node protocol tests**. Both Python entry points and local test executables passed their offline checks. Both test windows started disconnected with zero granted roots and zero tasks. Local builds were inspected separately from the deliverable source. The optional side panel passed **30 scenarios** in an isolated Chromium profile using a simulated page and a contenteditable input. This does not verify the live website or every editor variant.
+- Both builds previously failed OCR under non-ASCII installation paths. Each isolated, serial document worker now loads models relative to the application resources. [Tests](../Gemini/tests/test_ocr_model_path.py) check working directory restoration on success and failure. Packaged OCR passed.
+- After [rebuilding and replacing libiconv and libcharset](library-sources.md) from the included source, both applications passed their offline OCR checks. A GB18030 to UTF-8 conversion also passed.
+- [External client tests](../Gemini/tests/test_external_agent.py) cover wrong executables, cancellation, refusal, loss and changed endpoints. We also started the official ngrok client against a local stub and checked process and temporary directory cleanup.
 
-A desktop operation completing does not confirm cloud delivery. Neither live ChatGPT nor Gemini accounts, real tunnels, third-party retention, GitHub-hosted runners nor published binaries were tested for this preview. A public source release and distribution of a hosted app are different decisions. [Binary redistribution checks](../THIRD_PARTY.md) remain open.
+## Limits
+
+No live accounts or public tunnels were used to validate these downloads. The tests did not cover a matrix of clean Windows installations, antivirus products or networks. The files are unsigned. Local results cannot predict web tool selection, answer time or whether a chat will reopen.

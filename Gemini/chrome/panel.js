@@ -6,7 +6,7 @@
   const DEFAULT = "Gemini 普通 Chat";
   const END = "本机共享已结束。若要继续，请重新申请。";
   const NO_PAGE = "请在 Chrome 打开或刷新 Gemini 普通 Chat，再重新申请。";
-  const NO_SERVER = "未连上蓝色桌面程序。请先点击「Neon Chat 直连」，确认显示「直连就绪」。";
+  const NO_SERVER = "未连上蓝色桌面程序。请先点击「侧栏直连」，确认显示「直连就绪」。";
   let session = null;
   let disconnecting = false;
   let connecting = false;

@@ -10,7 +10,19 @@
 
 [Google 官方说明](https://support.google.com/gemini/answer/17209137?hl=en)在本次核对时列出的条件包括位于美国、年满 18 周岁、使用个人 Google 账号、开启 History，当前仅提供英文支持。官方说明排除了工作和学校账号。请查看最新要求及自己账号里的 **Connected Apps → Custom apps**。本机程序无法开通缺失的入口。是否接受开启 History 的隐私影响，请自行判断。
 
-准备独立的 ngrok 账号或可用的[专用开发域名](https://ngrok.com/docs/universal-gateway/domains)，核对套餐和流量限制。不要在同一域名上同时启动两个客户端。进入 `Gemini` 目录，按[快速入门](../docs/quickstart.zh-CN.md)完成安装，打开标题为 **LocalFolderBridge · Paired** 的蓝色窗口。
+按[快速入门](../docs/quickstart.zh-CN.md)解压 Paired，打开蓝色窗口。请使用自己的 ngrok 账号及独享的[开发域名](https://ngrok.com/docs/universal-gateway/domains)，先核对套餐、流量限制和[服务条款](https://ngrok.com/tos)。同一域名只运行一个客户端。
+
+## 安装 ngrok
+
+1. 点窗口里的「下载 ngrok」，或访问 [ngrok 官方下载地址，3.39.17 Windows x64](https://bin.ngrok.com/a/bUMDy4i8irm/ngrok-v3-3.39.17-windows-amd64.zip)。这是 ngrok 提供的独立 ZIP。项目不分发客户端或 SDK。
+2. 将 ZIP 里的 `ngrok.exe` 解压到 `LocalFolderBridge-Paired.exe` 旁边，保持文件名不变。源码启动时放在 `Gemini\external_agent.py` 旁。无需把令牌写入命令行或配置文件。
+3. 程序启动连接前会核对客户端的文件大小及 SHA-256。可在该目录执行 `Get-FileHash -LiteralPath '.\ngrok.exe' -Algorithm SHA256`，预期值如下。
+
+   ```text
+   4b1a4bdc018073281a6980de25fd0cd60b4fb203330ac7a5b5bb99d2310acedc
+   ```
+
+程序也会检查 `%LOCALAPPDATA%\Programs\ngrok` 和 `%ProgramFiles%\ngrok`。其他版本不会启动。若官方文件有更新，请核查项目新版，不要跳过校验。
 
 ## 首次配对
 

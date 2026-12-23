@@ -6,8 +6,8 @@
 
 ## 首次配置
 
-1. 按[快速入门](quickstart.zh-CN.md)启动配对版蓝色窗口，无需完成原生配对。若有原生共享，请先断开，再进入「Neon Chat 直连」。切换通道会结束原生目录授权。
-2. 在 Chrome 打开 `chrome://extensions`。先核对[扩展清单](../Gemini/chrome/manifest.json)，再决定是否开启开发者模式。点击「加载已解压的扩展程序」，选择包含清单文件的 `Gemini\chrome` 目录。保留该目录，不要同时加载其他副本。
+1. 按[快速入门](quickstart.zh-CN.md)启动配对版蓝色窗口，无需完成原生配对。若有原生共享，请先断开，再进入「侧栏直连」。切换通道会结束原生目录授权。
+2. 在 Chrome 打开 `chrome://extensions`。先核对[扩展清单](../Gemini/chrome/manifest.json)，再决定是否开启开发者模式。点击「加载已解压的扩展程序」，选取解压后 EXE 旁的 `chrome` 文件夹，源码版则选 `Gemini\chrome`。保留该目录，不要同时加载其他副本。
 3. 核对扩展名为 **LocalFolderBridge Side Panel**。网站权限包括 Gemini 网页和本机回环连接。后台服务和侧栏会通过 `127.0.0.1:47843` 与桌面程序通信。扩展标识是公开信息，不是口令。
 4. 必要时刷新 Gemini 标签页，开一个普通 Chat，不选择原生文件应用，打开当前标签页的侧栏。
 

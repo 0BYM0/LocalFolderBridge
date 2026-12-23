@@ -6,8 +6,8 @@ This optional tool places a reviewed directory list or selected text into a Gemi
 
 ## Set up once
 
-1. Install the [Paired source](quickstart.md) and open its blue desktop window. Skip native pairing. Disconnect any existing native sharing. Enter **Neon Chat 直连** (Direct chat). Switching channels ends existing native grants.
-2. In Chrome open `chrome://extensions`. Review the [manifest](../Gemini/chrome/manifest.json) before enabling Developer mode. Choose **Load unpacked** and select the `Gemini\chrome` folder that contains the manifest. Keep that folder in place. Do not load a different copy at the same time.
+1. [Start Paired](quickstart.md) and open its blue desktop window. Skip native pairing. Disconnect any existing native sharing. Enter **侧栏直连** (Side panel). Switching channels ends existing native grants.
+2. In Chrome open `chrome://extensions`. Review the [manifest](../Gemini/chrome/manifest.json) before enabling Developer mode. Choose **Load unpacked** and select the `chrome` folder beside the extracted EXE (or `Gemini\chrome` in the source tree) that contains the manifest. Keep that folder in place. Do not load a different copy at the same time.
 3. Confirm the extension's name is **LocalFolderBridge Side Panel**. Its site permissions cover the Gemini web origin and the local loopback connection. Its background worker and side panel communicate with the desktop on `127.0.0.1:47843`. The identifier is public and is not a secret.
 4. Reload the Gemini tab if necessary. Start a normal chat without selecting a native file app. Open the side panel for this tab.
 

@@ -1,35 +1,32 @@
 # LocalFolderBridge
 
-**English** · [简体中文](README.zh-CN.md) · [Start here](docs/quickstart.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
+**English** · [简体中文](README.zh-CN.md) · [Quick start](docs/quickstart.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
-Read and compare selected Windows files from a web chat. Choose a folder on your PC, connect your own Model Context Protocol (MCP) app, then give the chat the folder path and a question. The model can browse subfolders, search text, read a document in sections and check another source.
+Choose a folder on your Windows PC. Select your custom MCP app in a web chat and ask a question about that folder.
 
-**Source preview · Windows x64 · Python 3.12 · Chinese desktop interface.** Both guides include translations of the controls. This independent project has no hosted file service. It is not affiliated with OpenAI, Google or ngrok.
+> In C:\lfb\examples\greenhouse, which plant had the highest germination rate on day seven? Show the calculation, the observation ID and both source paths.
 
-| Choose one | Connection | Before installing |
+The model can browse subfolders, search text, read documents in sections and check one file against another. Check your account for the required connection option before downloading.
+
+## Windows x64 downloads
+
+| Web app | Download v0.1.0 | What you need |
 |---|---|---|
-| [Tunnel](ChatGPT/README.md) for ChatGPT | A private OpenAI Secure MCP Tunnel | Check that your workspace can add a custom MCP server through a tunnel and that only you can use it. |
-| [Paired](Gemini/README.md) for Gemini · beta | A personal ngrok HTTPS endpoint and OAuth pairing | Check your eligibility for custom apps and use a dedicated ngrok account or domain. |
+| ChatGPT | [Tunnel · green window](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Tunnel-Windows-x64.exe) | A workspace with Secure MCP Tunnel. [Set up a tunnel that only you can use](ChatGPT/README.md). |
+| Gemini | [Paired · blue window, beta](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/LocalFolderBridge-Paired-Windows-x64.exe) | Custom apps access and your own ngrok account. [Install ngrok separately and pair](Gemini/README.md). |
 
-### Try it on fictional data
+Both downloads are **unsigned self-extracting EXEs**. The desktop UI is in Chinese. The English guides translate the buttons. [Verify the download](docs/quickstart.md) against [SHA256SUMS.txt](https://github.com/0BYM0/LocalFolderBridge/releases/download/v0.1.0/SHA256SUMS.txt), extract to a new folder and start the program inside it. Keep `_internal` next to the program. You don't need Python or a browser extension. If the Visual C++ runtime is missing, use [Microsoft’s latest v14 x64 package](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 
-1. [Prepare a clean Python environment and run the offline check](docs/quickstart.md). No account credentials are needed for that check.
-2. Complete **one** connection guide above. Select only [the sample folder](examples/greenhouse), never the entire repository.
-3. Select your app in a new chat. Replace the example path with the path you approved.
+For a first run, share only the included [fictional greenhouse folder](examples/greenhouse). Substitute its full path in the question above, then [check the answer against the files](docs/quickstart.md#check-the-answer).
 
-> In C:\lfb\examples\greenhouse, which plant had the highest germination rate on day seven? Show the calculation, the observation ID and the two source paths.
+## What you share
 
-Check the sources before relying on the answer. [Expected result and safe shutdown](docs/quickstart.md#check-the-answer).
+- **Read-only protects your files from edits.** Paths, directory listings, text and images can travel through the connection provider to the chat platform. Share only material you are willing to send.
+- Continuous access applies to the entire private tunnel or current pairing, including eligible subfolders and new files. Closing a tab may leave the folder shared. Click **断开并清空** (Disconnect and clear) in the desktop app when done.
+- Text, code, CSV, PDF, DOCX, XLSX, PPTX and common images have [read limits](docs/quickstart.md#limits). Continuous mode reads rendered PDF pages by default. Enabling the text layer can expose covered text.
 
-### What access means
+Gemini can ask for confirmation again, stall or leave no recoverable answer. Verify important claims against the files and reopen the chat to check that it was saved.
 
-- **Read-only** applies to file operations. Paths, directory listings, text and images returned to the chat can leave the PC. A shared root includes eligible subfolders and files added later.
-- A continuous grant spans the **whole dedicated tunnel or current pairing**. Closing a chat or releasing a single task can leave the root available. Use **断开并清空** (Disconnect and clear) in the desktop app.
-- The default continuous mode uses visible PDF pages. Other modes can expose embedded text underneath visual redactions. Share sanitized copies.
-- The tools handle text, code, CSV, PDF, DOCX, XLSX, PPTX and common images within [document limits](docs/quickstart.md#limits). The model decides which tools to call. A partial search, skipped file or missing chat response is not proof of absence.
+This independent project provides local software. Each person runs a private instance with their own accounts. No affiliation with OpenAI, Google or ngrok.
 
-### Project status
-
-The two adapters build and run separately. Their component identifiers are 1.5.0 and 1.17.0. This source preview adds independent local profiles, updated PDF parsing and hash-locked Windows dependencies. **No prebuilt executable is distributed here.** Native chat timing, completeness, prompts for confirmation and persistence depend on the platform. Gemini in particular can stall or fail to display an answer. Check important work against the original files.
-
-[Optional side panel](docs/side-panel.md) · [Review scope](docs/review.md) · [Contributing and local builds](CONTRIBUTING.md) · [Apache-2.0](LICENSE) · [Third-party components](THIRD_PARTY.md)
+[Release notes](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0) · [Optional side panel](docs/side-panel.md) · [Build and test](CONTRIBUTING.md) · [Release checks](docs/review.md) · [Apache-2.0](LICENSE) · [Third-party licenses](THIRD_PARTY.md)

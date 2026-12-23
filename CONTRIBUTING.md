@@ -23,7 +23,7 @@ In a Git checkout use `python -B -X utf8 tools/check_source.py --tracked` to ins
 
 ## Test an adapter
 
-Complete [the setup steps](docs/quickstart.md) or [中文安装步骤](docs/quickstart.zh-CN.md) through `build.py --prepare`, then run the following from the same adapter directory.
+Follow [Run from source](docs/quickstart.md#run-from-source) or [源码安装](docs/quickstart.zh-CN.md#源码安装) through `build.py --prepare`, then run the following in that adapter directory.
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
@@ -42,25 +42,25 @@ The optional `Gemini/tests/extension_offline.py` harness requires a separate tes
 
 测试会用到临时目录、回环服务、解析进程和 Tk 窗口，建议使用独立 Windows 测试环境。配对版请另跑 Node.js 协议测试。扩展端到端脚本需要单独准备 Playwright 和 Chromium，使用模拟网页，不能作为真实账号验收。
 
-## Build for local inspection only
+## Build a directory for local testing
 
 ```powershell
 & $py -B -X utf8 build.py
 ```
 
-The local output is `build\dist\LocalFolderBridge-Tunnel.exe` or `build\dist\LocalFolderBridge-Paired.exe`. To obtain the desktop status of a packaged app, copy only the applicable `status.ps1` next to that EXE and run it with `-Json` while the app is open. It validates the path of the local peer. The optional side panel uses a matching `chrome` directory beside the Paired EXE. Use the original source folder when running from Python.
+The output is a folder under `build\dist`. The launcher is `LocalFolderBridge-Tunnel\LocalFolderBridge-Tunnel.exe` or `LocalFolderBridge-Paired\LocalFolderBridge-Paired.exe`. Keep `_internal` beside it. Copy `status.ps1` alongside the launcher for a read-only status check. For the optional side panel, put the `chrome` directory there too. Paired uses a [separately installed client](Gemini/README.md#install-ngrok).
 
 Run the packaged self-test from the adapter directory. Substitute the Paired filename when appropriate.
 
 ```powershell
-$exe = (Resolve-Path -LiteralPath '.\build\dist\LocalFolderBridge-Tunnel.exe').Path
+$exe = (Resolve-Path -LiteralPath '.\build\dist\LocalFolderBridge-Tunnel\LocalFolderBridge-Tunnel.exe').Path
 $test = Start-Process -FilePath $exe -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
 $test.ExitCode
 ```
 
-Exit code `0` indicates local success. The runtime can require an additional public CA distrust list supplied alongside its Python SSL module. The builders preserve a recognized public certificate file locally, reject unexpected contents and do not change system trust. No certificate is in this source preview.
+Exit code `0` indicates local success. The raw build may include runtime DLLs or local policy files that need review. See [Windows release packaging](docs/windows-release.md) before distributing a build.
 
-本机构建结果仅用于验证。要检查已打包程序的状态，请把对应的 `status.ps1` 放到 EXE 同级，打开程序后执行 `.\status.ps1 -Json`。配对版可选侧栏需要同级的 `chrome` 文件夹。源码模式请直接用桌面程序看状态。部分 Python 发行版有额外的公开证书策略文件，打包时会校验其格式并保留本机运行时的信任限制。请勿上传生成的本机依赖文件。分发 Windows 程序前请完成[第三方组件检查](THIRD_PARTY.md)。
+构建产物是目录。请保留启动程序旁的 `_internal`，将 `status.ps1` 复制到同级后可用 `.\status.ps1 -Json` 检查状态。使用可选侧栏时还需同级的 `chrome` 文件夹。配对版原生连接需要[另装 ngrok](Gemini/README.zh-CN.md#安装-ngrok)。本地构建产物可能含额外运行库和本机策略文件，分发前请先检查[打包步骤](docs/windows-release.md)。
 
 ## Send a change for review
 

@@ -288,7 +288,7 @@ def check_queries(root):
 
 
 def run_check(report=lambda line: None, *, parent=None):
-    import ngrok
+    import external_agent
     import vault
     from connection import health_client
     from excerpts import compose, discover
@@ -299,7 +299,12 @@ def run_check(report=lambda line: None, *, parent=None):
         completed.append(line)
         report(line)
 
-    require(hasattr(ngrok.SessionBuilder(), "connect"), "ngrok 组件不可用")
+    require(
+        "--inspect=false" in external_agent.arguments(
+            Path("ngrok.exe"), "http://127.0.0.1:43210", Path("agent.yml")
+        ),
+        "客户端的隐私配置不完整",
+    )
     require(health_client() is not None, "HTTPS 组件不可用")
     with tempfile.TemporaryDirectory(
         prefix="GeminiFolder-check-", dir=parent or test_parent()
@@ -321,7 +326,7 @@ def run_check(report=lambda line: None, *, parent=None):
         vault.remember(key, path)
         require(key.encode() not in path.read_bytes() and vault.recall(path) == key, "本机加密")
         vault.forget(path)
-        done("HTTPS 证书校验、ngrok 组件与 Windows 加密")
+        done("HTTPS 证书、ngrok 启动参数与 Windows 加密（未连接公网）")
         server = LocalServer()
         try:
             server.start()

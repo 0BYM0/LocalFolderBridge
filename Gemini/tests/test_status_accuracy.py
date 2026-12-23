@@ -62,16 +62,12 @@ def test_first_heartbeat_warning_starts_at_connection_and_does_not_revoke(monkey
 
     now = [1000.0]
     monkeypatch.setattr(connection, "time", SimpleNamespace(monotonic=lambda: now[0]))
-    # Simulate only the SDK transport and the external probe, never call ngrok.
+    # A first probe can be inconclusive during interactive pairing.
     transport = MagicMock()
-    for name in ("authtoken", "handle_disconnection", "handle_heartbeat", "http_endpoint", "scheme"):
-        getattr(transport, name).return_value = transport
-    transport.connect = AsyncMock(return_value=transport)
-    transport.listen_and_forward = AsyncMock(return_value=transport)
-    transport.url.return_value = ORIGIN
+    transport.start = AsyncMock(return_value=ORIGIN)
     transport.close = AsyncMock()
     c = Connection(lambda *args: None, path=None, public_path=None,
-                   builder=lambda: transport, probe=lambda *args: "ok")
+                   builder=lambda: transport, probe=lambda *args: "unknown")
     c.start(secrets.token_urlsafe(32))
     try:
         assert c.connected.wait(timeout=3)

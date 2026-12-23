@@ -10,7 +10,19 @@ This adapter connects **Gemini** to a personal HTTPS MCP endpoint on Windows thr
 
 [Google's guide](https://support.google.com/gemini/answer/17209137?hl=en) currently lists users aged 18 or over in the US, a personal Google Account, History on, and English availability. It excludes work and school accounts. Check your account's **Connected Apps → Custom apps** controls and the latest terms. Local installation cannot enable a missing feature. Review the privacy implications before deciding whether to use History.
 
-Use a dedicated ngrok account or available [development domain](https://ngrok.com/docs/universal-gateway/domains). Check the plan and traffic limits. Never run two agents against the same domain. Complete the [source setup](../docs/quickstart.md) in the `Gemini` directory. The blue window says **LocalFolderBridge · Paired**.
+Use the [quick start](../docs/quickstart.md) to extract Paired and open the blue window. Use your own ngrok account and an exclusive [development domain](https://ngrok.com/docs/universal-gateway/domains). Check the plan, traffic limits and [terms](https://ngrok.com/tos). Never run two agents on the same domain.
+
+## Install ngrok
+
+1. Click **下载 ngrok** (Download ngrok) or use [ngrok’s official 3.39.17 ZIP for Windows x64](https://bin.ngrok.com/a/bUMDy4i8irm/ngrok-v3-3.39.17-windows-amd64.zip). Neither the client nor the SDK is included in Paired.
+2. Extract `ngrok.exe` next to `LocalFolderBridge-Paired.exe`. When running from source, put it next to `Gemini\external_agent.py`. Leave the filename unchanged. You don't need to put your token in a command or a configuration file.
+3. Before connecting, Paired checks the file size and SHA-256. To verify it yourself, run `Get-FileHash -LiteralPath '.\ngrok.exe' -Algorithm SHA256` in that folder. The extracted EXE should have this hash.
+
+   ```text
+   4b1a4bdc018073281a6980de25fd0cd60b4fb203330ac7a5b5bb99d2310acedc
+   ```
+
+Paired also checks `%LOCALAPPDATA%\Programs\ngrok` and `%ProgramFiles%\ngrok`. It will refuse other versions. If the upstream client changes, check for a new project release and keep verification in place.
 
 ## Pair once
 

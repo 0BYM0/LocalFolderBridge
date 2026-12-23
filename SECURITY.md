@@ -8,7 +8,7 @@ Use **Security → Report a vulnerability** on the project's GitHub repository i
 
 Include the affected adapter, component version, Windows and Python versions, expected access boundary and the observed behavior. Use only fictional data. Never include a token, tunnel ID, active endpoint, pairing code, OAuth payload, profile folder, real path or private document. Do not post security reports in Issues or pull requests.
 
-The current source preview is the maintenance target. There is no commitment to maintain older snapshots or a hosted service.
+Report issues against the latest source or [Windows release](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0). Include the adapter name and package version. Distribute only builds you have inspected. Published downloads are unsigned. Use a user-owned directory and keep the launcher, its libraries and the external client out of shared folders. Review [known dependency advisories](docs/review.md) before connecting.
 
 ## Intended operating boundary
 
@@ -28,4 +28,4 @@ The current source preview is the maintenance target. There is no commitment to 
 
 ## Maintainers
 
-Enable [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) before inviting public reports. Review pinned dependencies and their current advisories on each release. Run the [source checks](CONTRIBUTING.md) on both adapters when a common boundary changes. Never troubleshoot by asking a contributor to expose a real folder or submit a raw diagnostic archive.
+Keep [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) enabled. Recheck the exact artifacts and dependencies for every release. Use fictional data when reproducing a report.

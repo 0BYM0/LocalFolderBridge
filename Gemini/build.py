@@ -24,10 +24,11 @@ def icon():
     d.polygon([(107, 64), (128, 86), (107, 95)], fill="#9bb2ff")
     d.rounded_rectangle([48, 84, 208, 190], radius=13, fill="#9bb2ff")
     d.rounded_rectangle([48, 103, 208, 190], radius=13, fill="#f6f8ff")
-    d.polygon(
-        [(128, 110), (138, 136), (165, 146), (138, 156), (128, 183), (118, 156), (91, 146), (118, 136)],
-        fill="#344db7",
-    )
+    # Two connected nodes on the folder identify the paired adapter.
+    d.line([(101, 153), (155, 137)], width=11, fill="#344db7")
+    for x, y in ((101, 153), (155, 137)):
+        d.ellipse([x - 18, y - 18, x + 18, y + 18], fill="#344db7")
+        d.ellipse([x - 7, y - 7, x + 7, y + 7], fill="#f6f8ff")
     dest = HERE / "assets" / "folder.ico"
     dest.parent.mkdir(exist_ok=True)
     im.save(dest, sizes=[(n, n) for n in (16, 20, 24, 32, 40, 48, 64, 128, 256)])
@@ -63,8 +64,8 @@ def notices():
 
     data = [
         f"LocalFolderBridge Paired {VERSION} / Third-party notices and copyright information\n",
-        "This package includes the ngrok Python Agent SDK 1.8.0. https://github.com/ngrok/ngrok-python",
-        "It is independently developed. Google and ngrok are trademarks of their respective owners.",
+        "The ngrok client is installed separately and is not part of this distribution.",
+        "LocalFolderBridge is independent. Third-party names belong to their respective owners.",
     ]
     for path in [
         Path(sys.base_prefix) / "LICENSE.txt",
@@ -116,7 +117,9 @@ def main():
             sys.executable,
             "-m",
             "PyInstaller",
-            "--onefile",
+            "--onedir",
+            "--exclude-module", "PIL.ImageMath",
+            "--exclude-module", "PIL._imagingmath",
             "--windowed",
             "--noupx",
             *build_ocr.freeze_args(HERE),
@@ -124,9 +127,7 @@ def main():
             APP_NAME,
             "--icon",
             str(HERE / "assets" / "folder.ico"),
-            "--hidden-import",
-            "ngrok.ngrok",
-            "--copy-metadata",
+            "--exclude-module",
             "ngrok",
             *bundle_args(),
             *tls_policy_args(),
@@ -140,6 +141,8 @@ def main():
             "mcp-types",
             "--exclude-module",
             "pytest",
+            "--exclude-module",
+            "_pytest",
             "--exclude-module",
             "IPython",
             "--exclude-module",

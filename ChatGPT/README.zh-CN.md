@@ -8,8 +8,8 @@
 
 - 在 ChatGPT 工作区检查能否添加自定义 MCP 服务器、选择「隧道」连接方式。不同账号和工作区的入口可能不同。
 - 打开 [OpenAI 平台隧道设置](https://platform.openai.com/settings/organization/tunnels)。创建隧道和运行客户端需要不同的权限。详见 [OpenAI 官方隧道指南](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)。
-- 公开源码供每个人自行部署私有实例。专用隧道不能用来发布面向公众的插件，也不提供多用户登录隔离。
-- 在 `ChatGPT` 目录按[快速入门](../docs/quickstart.zh-CN.md)完成安装和自检，打开标题为 **LocalFolderBridge · Tunnel** 的绿色窗口。
+- 每个人用自己的账号运行私有实例。不要把专用隧道提交为公开插件，或给其他人共用。
+- 按[快速入门](../docs/quickstart.zh-CN.md)解压并打开 `LocalFolderBridge-Tunnel.exe`，保持绿色窗口开启。Windows 包已带固定版本的隧道客户端。
 
 ## 首次接入
 

@@ -191,37 +191,13 @@ class Stub:
         self.delay = delay
         self.entered = threading.Event()
 
-    def authtoken(self, key):
+    async def start(self, key, url, on_drop):
         vault.check_token(key)
-        return self
-
-    def handle_disconnection(self, fn):
-        self.drop = fn
-        return self
-
-    def handle_heartbeat(self, fn):
-        self.beat = fn
-        return self
-
-    async def connect(self):
+        assert url.startswith("http://127.0.0.1:")
+        self.drop = on_drop
         self.entered.set()
         if self.delay:
             await asyncio.sleep(7)
-        self.beat(1)
-        return self
-
-    def http_endpoint(self):
-        return self
-
-    def scheme(self, s):
-        assert s == "https"
-        return self
-
-    async def listen_and_forward(self, url):
-        assert url.startswith("http://127.0.0.1:")
-        return self
-
-    def url(self):
         return ORIGIN
 
     async def close(self):
@@ -270,8 +246,7 @@ def test_lifecycle(files, mode):
     assert not public.exists()
     assert "_ended" == events[-1][0] and fake not in str(events)
     assert not c.connected.is_set()
-    if mode != "cancel":
-        assert stub.closes == 2
+    assert stub.closes == 1
 
 
 @pytest.mark.parametrize(

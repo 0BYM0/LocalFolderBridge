@@ -13,7 +13,9 @@
 | Paired, optional Chrome side panel | The extension reads the current Gemini page to follow the conversation. The root is supplied to the desktop over loopback. Inserting a preview into a draft exposes it to the page even before you press Send. Optional automatic follow-ups may send up to two extra messages per question. |
 | Local excerpt or preview | Viewing material locally does not by itself attach it to a chat. Choosing to copy, paste or insert it can expose names and text to the clipboard, another application or the provider. |
 
-There is no project-operated proxy or analytics service. Package installation and build preparation contact the package and asset hosts in [THIRD_PARTY.md](THIRD_PARTY.md). Connection checks can contact service endpoints. Offline checks use synthetic files and local test endpoints. This describes the project's behavior, not what Windows, a browser, an organization or a service provider may independently record.
+The project operates no relay or analytics service. The EXE extracts files locally. Building from source contacts the [listed suppliers](THIRD_PARTY.md). The self-test uses local fixtures. When connected, the app performs network checks.
+
+Paired starts the separately installed ngrok client in its own temporary directory. The token goes into that child process’s environment. The app disables HTTP inspection, the local ngrok dashboard and remote management for this process. It checks the endpoint over HTTPS at startup, then periodically while connected. ngrok still handles traffic. The optional side panel has separate permissions.
 
 ## What a grant covers
 
@@ -42,7 +44,7 @@ The UI can copy text and links on request. Clipboard history, cloud clipboard sy
 ## End access and remove data
 
 1. On the desktop click **断开并清空** (continuous) or **断开并停止共享** (individual). End any side panel share too. Confirm there are no active roots or tasks.
-2. Clear local credentials or pairing if retiring the setup. Removing the source directory alone does not remove the profile. After closing the program, inspect only the applicable profile above before deleting any remaining state.
+2. Clear local credentials or pairing if retiring the setup. Removing the extracted application or source folder alone does not remove the profile. After closing the program, inspect only the applicable profile above before deleting any remaining state.
 3. Revoke unwanted keys and tokens at their issuers and remove the custom app in the provider's account settings. Removing local state does not invalidate a copied key.
 4. Manage saved conversations and activity at the provider. Revocation prevents future reads through the grant. It cannot retract a sent result, a screenshot or a recipient's copy.
 

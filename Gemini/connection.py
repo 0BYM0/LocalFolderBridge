@@ -1,11 +1,10 @@
-"""Run one HTTPS-only ngrok SDK endpoint. No CLI, config file, incoming port or remote desktop."""
+"""Run the local MCP service with a separately installed, pinned ngrok CLI."""
 
 from __future__ import annotations
 
 import asyncio
 import contextlib
 import json
-import logging
 import re
 import ssl
 import sys
@@ -15,7 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import ngrok
+from external_agent import Agent
 import vault
 from endpoint import LocalServer
 from vault import SetupError
@@ -38,7 +37,7 @@ def health_client():
         raise SetupError("本机 HTTPS 组件不完整。请更换完整程序并运行离线自检。") from None
 
 
-def public_check(origin, instance):
+def public_check(origin, instance, *, heartbeat=False):
     """No auth or files in these two requests. Only a response from this process counts."""
     origin = vault.check_origin(origin)
     opener = health_client()
@@ -50,6 +49,8 @@ def public_check(origin, instance):
                 return "unknown"
             if json.loads(r.read(8192))["resource"] != origin + "/mcp":
                 return "mismatch"
+        if heartbeat:
+            return "ok"
         try:
             with opener.open(
                 urllib.request.Request(
@@ -70,7 +71,7 @@ def public_check(origin, instance):
 
 
 def explain(exc):
-    # SDK errors can include plaintext credentials, URLs and other sensitive information.
+    # Provider errors can include credentials, URLs and other sensitive information.
     # Never display an exception from it, even when the connection fails immediately.
     if isinstance(exc, SetupError):
         return str(exc)
@@ -104,8 +105,9 @@ class Connection:
         self.url = ""
         self.checked = False
         self.path, self.public_path = path, public_path
-        self.builder = builder or ngrok.SessionBuilder
+        self.builder = builder or Agent
         self.probe = probe or public_check
+        self.ping = probe or (lambda origin, instance: public_check(origin, instance, heartbeat=True))
         self.thread = None
         self.last_beat = None
         self.first_beat_deadline = None
@@ -126,7 +128,6 @@ class Connection:
     def _run(self, key):
         err = ""
         try:
-            logging.getLogger("ngrok").disabled = True
             self.emit("_phase", "正在启动本机只读服务")
             health_client()  # Check the TLS runtime before opening a public listener.
             self.server.start()
@@ -158,7 +159,7 @@ class Connection:
             self.emit("_ended", "" if self.stop_event.is_set() else err)
 
     def _drop(self, *unused):
-        # Called on the SDK's worker thread. Do not log the SDK's diagnostic payload.
+        # Called on the agent reader thread. Keep raw diagnostics out of the UI.
         if not self.stop_event.is_set():
             self.lost.set()
             self.connected.clear()
@@ -193,20 +194,13 @@ class Connection:
                 task.cancel()
 
     async def _open(self, key):
-        session = listener = None
+        agent = self.builder()
         try:
-            self.emit("_phase", "正在通过 ngrok 建立 HTTPS 连接")
-            builder = self.builder().authtoken(key)
-            builder = builder.handle_disconnection(self._drop).handle_heartbeat(self._beat)
-            session = await self._pending(builder.connect(), 28)
-            if not session or self.stop_event.is_set() or self.lost.is_set():
+            self.emit("_phase", "正在校验并启动本机 ngrok 客户端")
+            origin = await self._pending(agent.start(key, self.server.address, self._drop), 40)
+            if origin is None or self.stop_event.is_set() or self.lost.is_set():
                 return
-            self.emit("_phase", "正在获取账号的固定地址")
-            endpoint = session.http_endpoint().scheme("https")
-            listener = await self._pending(endpoint.listen_and_forward(self.server.address), 24)
-            if not listener or self.stop_event.is_set() or self.lost.is_set():
-                return
-            origin = vault.check_origin(listener.url().rstrip("/"))
+            origin = vault.check_origin(origin)
             self.url = origin + "/mcp"
             self.pair = self.server.app.activate(origin, self.path)
             if self.server.gate.continuous and not self.pair.bound:
@@ -235,6 +229,9 @@ class Connection:
                     self.server.gate.confirm_heartbeat()
                 except Denied:
                     raise SetupError("原配对或共享目录已变化，请重新核实并选择。") from None
+            if self.checked:
+                self._beat()
+            next_ping = time.monotonic() + 55
             self.connected.set()
             self.emit("_connected")
             while not self.stop_event.is_set() and not self.lost.is_set():
@@ -244,13 +241,23 @@ class Connection:
                     self._drop()
                 if self.last_beat is not None and time.monotonic() - self.last_beat > 120:
                     self._drop()
+                if not self.lost.is_set() and time.monotonic() >= next_ping:
+                    # A running child alone cannot attest that this endpoint is still ours.
+                    status = await self._pending(
+                        asyncio.to_thread(self.ping, origin, self.server.app.probe), 12
+                    )
+                    if self.stop_event.is_set() or self.lost.is_set():
+                        return
+                    if status == "ok":
+                        self._beat()
+                    elif status == "mismatch":
+                        self._drop()
+                    next_ping = time.monotonic() + (55 if status == "ok" else 15)
         finally:
             self.connected.clear()
             self.server.app.shutdown()
-            for resource in (listener, session):
-                if resource is not None:
-                    with contextlib.suppress(Exception):
-                        await asyncio.wait_for(resource.close(), timeout=3)
+            with contextlib.suppress(Exception):
+                await asyncio.wait_for(agent.close(), timeout=3)
 
     def stop(self):
         self.stop_event.set()

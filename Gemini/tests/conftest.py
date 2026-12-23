@@ -11,9 +11,17 @@ sys.path.insert(0, str(HERE))
 
 @pytest.fixture
 def files():
-    # Use a real ordinary Windows work directory, not AppData (which the app rejects).
-    with tempfile.TemporaryDirectory(dir=HERE, prefix="例子 文件-") as d:
-        yield Path(d)
+    from filesystem import SECRET
+
+    # tempfile can generate names such as "例子 文件-1234_env". This fixture
+    # needs an ordinary directory. Protected paths have their own tests.
+    for _ in range(8):
+        with tempfile.TemporaryDirectory(dir=HERE, prefix="例子 文件-") as d:
+            if SECRET.search(Path(d).name):
+                continue
+            yield Path(d)
+            return
+    pytest.fail("Could not create an ordinary test directory")
 
 
 @pytest.fixture

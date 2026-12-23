@@ -8,7 +8,7 @@
 
 请说明涉及的版本、Windows 和 Python 版本、预期权限范围和实际现象，只用虚构资料。不要提交密钥、隧道 ID、正在使用的网址、配对码、OAuth 数据、配置目录、真实路径或私人文档。不要把安全问题发到公开 Issue 或拉取请求里。
 
-当前维护对象为最新源码预览版。项目不承诺维护旧快照，也不提供托管服务。
+目前维护最新源码和 [Windows 发布版](https://github.com/0BYM0/LocalFolderBridge/releases/tag/v0.1.0)。反馈时请写明所用程序和包版本。下载包未签名。请将程序、动态库和外部客户端放在只有你能写入的目录，并与共享资料分开。连接前请查看[已知依赖公告](docs/review.zh-CN.md)。
 
 ## 适用范围
 
@@ -28,4 +28,4 @@
 
 ## 维护者注意
 
-邀请公众反馈前请开启 [GitHub 私密安全报告](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)。每次发布都复核锁定依赖及最新公告。修改两端共用的安全边界后，应按[贡献指南](CONTRIBUTING.md)复测两端。排查时不要让用户公开真实文件夹或上传整份原始诊断包。
+保持 [GitHub 私密安全报告](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)开启。每次发布前重新检查最终文件和依赖项。复现问题只用虚构资料。

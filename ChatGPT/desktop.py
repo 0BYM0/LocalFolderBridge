@@ -127,7 +127,7 @@ class Desktop:
         self.offline.pack(side="left")
         self.link(footer, "使用说明", self.show_guide).pack(side="left", padx=p(20))
         self.link(footer, "连接记录", self.show_history).pack(side="left")
-        self.label(footer, f"源码预览版   /   v{VERSION}", 12, MUTED).pack(side="right")
+        self.label(footer, f"Tunnel   /   v{VERSION}", 12, MUTED).pack(side="right")
         self.page = self.frame(root, CARD, border=True)
         self.page.pack(fill="both", expand=True, padx=p(28))
         self.setup = self.frame(self.page, CARD)

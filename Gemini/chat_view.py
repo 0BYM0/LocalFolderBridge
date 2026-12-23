@@ -21,7 +21,7 @@ class ChatView:
         p = ui.px
         header = ui.frame(pane)
         header.pack(fill="x")
-        ui.label(header, "Neon Chat 直连", 21, bold=True).pack(side="left")
+        ui.label(header, "侧栏直连", 21, bold=True).pack(side="left")
         ui.link(header, "打开扩展文件夹 ↗", self.extension).pack(side="right")
         ui.label(
             pane, "在 Chrome 打开 Gemini 普通 Chat，选好模型和思考强度。"

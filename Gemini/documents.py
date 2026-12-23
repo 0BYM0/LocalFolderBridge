@@ -166,8 +166,13 @@ def _render_pdf(raw, index, *, preview, notices=None):
         label = f"第 {index + 1} 页"
         if notices is None:
             notices = []
-        with PyTessBaseAPI(path=str(Path(__file__).resolve().parent / "tessdata"),
-                           lang="chi_sim+eng", psm=PSM.AUTO) as api:
+        # Only called in a separate, serial document worker. Windows Tesseract
+        # can misinterpret a non-ASCII absolute path in its narrow file API.
+        # Resolve from this module, never from the caller or a shared document.
+        with (
+            contextlib.chdir(Path(__file__).resolve().parent),
+            PyTessBaseAPI(path="./tessdata", lang="chi_sim+eng", psm=PSM.AUTO) as api,
+        ):
             api.SetImage(im)
             text = api.GetUTF8Text()
             if not text.strip() and (angle := deskew_angle(im)):
